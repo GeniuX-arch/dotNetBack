@@ -1,0 +1,25 @@
+version: "3.9"
+services:
+  api:
+    build:
+      context: .
+      target: development # Usa la etapa de desarrollo
+    ports:
+      - "8080:8080"
+    volumes:
+      # Hot reload: monta código fuente dentro del contenedor
+      - .:/src
+      # Si aún usas archivos de configuración separados, puedes agregarlos aquí
+      # - ./appsettings.json:/src/appsettings.json
+      # - ./appsettings.Development.json:/src/appsettings.Development.json
+    environment:
+      - DOTNET_USE_POLLING_FILE_WATCHER=true
+
+    command: dotnet watch run
+    restart: unless-stopped
+
+
+networks:
+  my-network:
+    driver: bridge
+

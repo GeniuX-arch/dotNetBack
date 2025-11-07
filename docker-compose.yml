@@ -1,0 +1,20 @@
+version: "3.9"
+services:
+  api:
+    build: 
+      context: .
+      target: development  # Usa la etapa de desarrollo
+    ports:
+      - "8080:8080"
+    volumes:
+      # Hot reload: monta código fuente dentro del contenedor
+      - ./MyApi:/src/MyApi
+      # Opcional: monta archivos de configuración
+      - ./MyApi/appsettings.json:/src/MyApi/appsettings.json
+      - ./MyApi/appsettings.Development.json:/src/MyApi/appsettings.Development.json
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+    command: dotnet watch --project /src/MyApi/MyApi.csproj run --urls http://+:8080
+    # Opcional: reiniciar automáticamente si el contenedor falla
+    restart: unless-stopped
